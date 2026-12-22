@@ -1,16 +1,17 @@
 .container-fluid
   #toolbar.btn-toolbar
 
-    .btn-group
-      input#search.form-control.toolbar__search(
+    .toolbar__search
+      input#search.form-control(
         type='text',
-        placeholder='search',
+        placeholder=self.t('search_placeholder'),
+        aria-label=self.t('search_placeholder'),
         autocomplete='off'
       )
 
-    .btn-group
+    .toolbar__permalink
       a.search-permalink.btn.btn-link._popover(
-        data-bind="visible: searchMode(), attr: { 'href': '/#search=' + searchWord() }",
+        data-bind="visible: searchMode(), attr: { 'href': '/#search=' + encodeURIComponent(searchWord()) }",
         style='display:none',
         data-bs-content=self.t('search_permalink_help'),
         data-bs-placement='bottom',
@@ -20,19 +21,20 @@
         i.icon-link
 
 
-    .btn-toolbar.ms-auto
+    .toolbar__controls
 
-      .btn-group.hidden-xs.hidden-sm
-        input#glyph-size-slider.form-control.form-range.toolbar__size-slider(
+      .toolbar__size
+        input#glyph-size-slider.form-range.toolbar__size-slider(
+          aria-label=self.t('glyph_size'),
           type='range',
           data-bind='value: fontSize, valueUpdate: "input", attr: { min: fontSizeMin, max: fontSizeMax }'
         )
         #glyph-size-value.toolbar__size-indicator(data-bind="text: fontSize() + 'px'")
 
 
-      .btn-group.dropdown.me-1
+      .btn-group.dropdown
 
-        button.btn.btn-outline-secondary.dropdown-toggle.dropdown-toggle-no-caret(type='button', data-bs-toggle='dropdown')
+        button.btn.btn-outline-secondary.dropdown-toggle.dropdown-toggle-no-caret(type='button', data-bs-toggle='dropdown', aria-label=self.t('menu'))
           i.icon-settings
 
         //- Hidden
@@ -44,12 +46,12 @@
         )
 
         //- data-on-click='import.start',
-        ul.dropdown-menu.ms-auto.me-1.toolbar__settings-menu
+        ul.dropdown-menu.dropdown-menu-end.toolbar__settings-menu
           li: a.dropdown-item(
                 href='#',
                 onClick='document.getElementById("toolbar__import").click()'
                 data-bs-content=self.t('menu_import_help'),
-                data-bs-placement='left',
+                data-bs-placement='bottom',
                 data-bs-trigger='hover',
                 data-bs-container='.layout__fixed'
               )._popover= self.t('menu_import')
@@ -70,7 +72,7 @@
           li: a.dropdown-item(href='#', data-on-click='cmd:settings_dialog')= self.t('menu_advanced_settings')
 
 
-      .btn-group.me-1
+      .toolbar__name
         input#result-fontname.form-control._popover(type='text',
           placeholder=self.t('file_name_placeholder'),
           autocomplete='off',
@@ -85,7 +87,7 @@
 
       .btn-group(data-bind='visible: apiMode() && apiUrl()', style='display:none')
         //- API mode, with URL - `Export font` button
-        button.btn.btn-danger.disabled(
+        button.btn.btn-primary.disabled(
           data-on-click='api.export',
           data-bind='css: { disabled: !selectedCount() }'): strong
           i.icon-download(data-bind='visible: !saving()')
@@ -95,18 +97,18 @@
           |  (
           span#selected-glyphs-count(data-bind='text: selectedCount()') 0
           | )
-        button.btn.btn-danger.disabled.dropdown-toggle(
+        button.btn.btn-primary.disabled.dropdown-toggle(
           data-bs-toggle='dropdown',
           data-bind='css: { disabled: !selectedCount() }'
           )
-        ul.dropdown-menu.ms-auto
+        ul.dropdown-menu.dropdown-menu-end
           li: a.dropdown-item(href='#' data-on-click='build_font')= self.t('download_webfont')
           li.toolbar__get-config: a.dropdown-item(href='#' download='config.json')= self.t('download_config')
 
 
       .btn-group(data-bind='visible: apiMode() && !apiUrl()', style='display:none')
         //- API mode, without URL - `Save session` button
-        button.btn.btn-danger.disabled(
+        button.btn.btn-primary.disabled(
           data-on-click='api.update',
           data-bind='css: {disabled: !selectedCount()}'): strong
           i.icon-download(data-bind='visible: !saving()')
@@ -116,11 +118,11 @@
           |  (
           span#selected-glyphs-count(data-bind='text: selectedCount()') 0
           | )
-        button.btn.btn-danger.disabled.dropdown-toggle(
+        button.btn.btn-primary.disabled.dropdown-toggle(
           data-bs-toggle='dropdown',
           data-bind='css: { disabled: !selectedCount() }'
           )
-        ul.dropdown-menu.ms-auto
+        ul.dropdown-menu.dropdown-menu-end
           li: a.dropdown-item(href='#' data-on-click='build_font')= self.t('download_webfont')
           li.toolbar__get-config: a.dropdown-item(href='#' download='config.json')= self.t('download_config')
 
@@ -128,7 +130,7 @@
       //- Show button, depending on mode
       .btn-group(data-bind='visible: !apiMode()')
         //- Standard mode - `Download` button
-        button.btn.btn-danger.disabled(
+        button.btn.btn-primary.disabled(
           data-on-click='build_font',
           data-bind='css: {disabled: !selectedCount()}'): strong
           i.icon-download(data-bind='visible: !building()')
@@ -138,6 +140,6 @@
           |  (
           span#selected-glyphs-count(data-bind='text: selectedCount()') 0
           | )
-        button.btn.btn-danger.disabled.dropdown-toggle(data-bs-toggle='dropdown' data-bind='css: { disabled: !selectedCount() }')
-        ul.dropdown-menu.ms-auto
+        button.btn.btn-primary.disabled.dropdown-toggle(data-bs-toggle='dropdown' data-bind='css: { disabled: !selectedCount() }')
+        ul.dropdown-menu.dropdown-menu-end
           li.toolbar__get-config: a.dropdown-item(href='#' download='config.json')= self.t('download_config')

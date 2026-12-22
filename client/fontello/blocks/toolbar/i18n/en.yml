@@ -1,4 +1,7 @@
 en-US:
+  search_placeholder: Search icons
+  glyph_size: Icon size
+  menu: Settings and import
   download_webfont: Download webfont
   download_config: Get config only
   save: Save session
@@ -22,7 +25,3 @@ en-US:
   menu_css_use_suffix: add after icon name
 
   menu_advanced_settings: Advanced font settings...
-
-  build_error: >
-    An error happened while processing your request:
-    <em>"#{error}"</em>. Please, try again later.

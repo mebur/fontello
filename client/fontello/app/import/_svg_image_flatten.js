@@ -137,7 +137,7 @@ function processTree(node, ignoredTags, ignoredAttrs, parentTransforms, path) {
     var d = '';
     switch (item.nodeName) {
       case 'path' :
-        d = item.getAttribute('d');
+        d = item.getAttribute('d') || '';
         break;
       case 'g' :
         break;
@@ -193,7 +193,7 @@ function getCoordinates(svg) {
   // getting base parameters
   var attr = {};
   _.forEach([ 'x', 'y', 'width', 'height' ], function (key) {
-    var val = svg.getAttribute(key);
+    var val = svg.getAttribute(key) || '';
 
     // TODO: remove and do properly
     // Quick hack - ignore values in %. There can be strange cases like
@@ -291,16 +291,18 @@ module.exports =  function convert(sourceXml) {
     guaranteed: false
   };
 
-  var xmlDoc = (new XMLDOMParser({
-    errorHandler: {
-      error(err) {
-        error = err;
-      },
-      fatalError(err) {
-        error = err;
+  var xmlDoc;
+
+  try {
+    xmlDoc = (new XMLDOMParser({
+      onError(level, message) {
+        if (level !== 'warning') error = new Error(message);
       }
-    }
-  })).parseFromString(sourceXml, 'application/xml');
+    })).parseFromString(sourceXml, 'application/xml');
+  } catch (err) {
+    // parser throws on fatal errors
+    error = err;
+  }
 
   if (error) {
     result.error = error;

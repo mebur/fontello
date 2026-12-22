@@ -1,65 +1,145 @@
 @import "../_variables"
 
 
+html
+  color-scheme dark
+  background-color bg0
+
 body
-  padding-top 180px // make the container go all the way to the bottom of the topbar
-  padding-bottom 30px
-  min-width 700px
+  min-height 100vh
+  background-color bg0
+  background-image radial-gradient(1100px 620px at 12% 0, rgba(124, 107, 255, .28), transparent 60%), radial-gradient(900px 560px at 88% 220px, rgba(16, 185, 129, .22), transparent 55%), linear-gradient(160deg, bg0 0%, bg1 45%, bg2 100%)
+  background-repeat no-repeat
+  -webkit-font-smoothing antialiased
+
+:focus-visible
+  outline 2px solid violetGlow
+  outline-offset 2px
 
 
+// Site header
+//
+.site-nav
+  border-bottom 1px solid glassBorder
+  background rgba(9, 8, 20, .6)
+
+.site-nav__inner
+  display flex
+  align-items center
+  justify-content space-between
+  height 68px
+
+.site-nav__brand
+  display flex
+  align-items center
+  gap 10px
+  color ink
+  font-family monoFontFamily
+  font-weight 700
+  font-size 17px
+  &:hover
+    color ink
+    text-decoration none
+
+.site-nav__dot
+  width 10px
+  height 10px
+  border-radius 50%
+  background linear-gradient(135deg, violet, green)
+  box-shadow 0 0 16px rgba(124, 107, 255, .7)
+
+.site-nav__links
+  display flex
+  gap 28px
+  font-size 15px
+  a
+    color inkDim
+    transition color .2s ease
+    &:hover
+      color ink
+      text-decoration none
+
+
+// Intro
+//
+.intro
+  padding 56px 0 40px
+  text-align center
+  h1
+    margin 0 auto 14px
+    max-width 800px
+    font-size 44px
+    font-weight 800
+    line-height 1.15
+    letter-spacing -.01em
+    color transparent
+    background linear-gradient(120deg, #fff 20%, violetGlow 55%, greenGlow 100%)
+    -webkit-background-clip text
+    background-clip text
+  p
+    margin 0 auto
+    max-width 600px
+    font-size 17px
+    color inkDim
+
+
+// Toolbar & tabs, stick to top on scroll
+//
 .layout__fixed
-  min-width 700px
-  position fixed
+  position sticky
   top 0
-  width 100%
-  background-color #fff
-  box-shadow 0 0 3px 5px #fff;
   z-index 10
+  margin-bottom 24px
+  border-top 1px solid glassBorder
+  border-bottom 1px solid glassBorder
+  background rgba(9, 8, 20, .85)
+  -webkit-backdrop-filter blur(18px)
+  backdrop-filter blur(18px)
 
-  // Correct notifications location
-  .layout__navbar .container-fluid
-    position relative
-  .notifications
-    top 160px
-    position absolute
+.notifications
+  position fixed
+  top 20px
+  right 20px
 
-.layout__navbar
-  box-shadow 0 1px 3px rgba(0, 0, 0, 0.05)
-  margin-bottom 0
+
+// Page footer
+//
+.site-footer
+  margin-top 64px
+  padding 28px 0 40px
+  border-top 1px solid glassBorder
+  font-size 13px
+  color inkDim
+  p
+    margin 0 0 6px
+    max-width 760px
+  a
+    color ink
+    text-decoration underline
+    text-underline-offset 2px
 
 
 .drop-progress
-  background-color #ffd
+  .selector__custom-helper
+    border-color greenGlow
+    color ink
+    background rgba(52, 217, 196, .12)
 
 
-
-
-// Social buttons
+// Not used in page, but can be in notifications
 //
-iframe
-  &.twitter-follow-button
-  &.twitter-share-button
-    margin-left 10px
-    margin-top 7px
+.alert
+  border-radius radiusControl
+.alert-danger
+  color #ffd9de
+  background #3a1420
+  border-color rgba(255, 107, 129, .4)
+.alert-warning
+.alert-info
+  color ink
+  background #1d1a3d
+  border-color glassBorder
 
-.gplus > div
-  top 9px
-  position relative
-
-.navbar-nav
-  .twitter-follow-button
-  .twitter-share-button
-  .gplus
-  .FlattrButton
-    transition: opacity .5s ease;
-    opacity: .6
-
-.navbar-nav:hover
-  .twitter-follow-button
-  .twitter-share-button
-  .gplus
-  .FlattrButton
-    opacity: 1
 
 // We like to hide ugly file input, but can't use display:none, because
 // Chromium will miss events. So, use .invisible, but position out of screen
@@ -73,20 +153,31 @@ input[type="file"].invisible
 .nojs
 .nocookies
   display none
-  left 50%
-  width 500px
-  margin-left -250px
+  margin 40px auto
+  max-width 500px
   text-align center
-  position absolute
-  top 90px
-  font-size 24px
+  font-size 20px
   font-weight bold
-  line-height 1.4em
-  z-index: 1000
 
 .no-js .nojs
 .no-cookies .nocookies
   display block
 
 p.note
-  color #888
+  color inkDim
+
+
+@media (max-width: 640px)
+  .site-nav__links
+    gap 16px
+    font-size 14px
+  .intro
+    padding 36px 0 28px
+    h1
+      font-size 31px
+    p
+      font-size 15px
+
+@media (prefers-reduced-motion: reduce)
+  *, *:before, *:after
+    transition none !important

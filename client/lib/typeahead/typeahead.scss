@@ -1,7 +1,7 @@
 // Core variables and mixins
+@import "../bootstrap_custom/var_override";
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
-//@import "var_override.less";    // Modify this for custom colors, font-sizes, etc
 @import "bootstrap/scss/mixins";
 
 .twitter-typeahead {
@@ -52,5 +52,5 @@
 //  border: $input-btn-border-width solid $input-border-color;
 //}
 .tt-hint {
-  color: #999;
+  color: #7d7a9c;
 }

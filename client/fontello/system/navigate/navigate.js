@@ -113,6 +113,14 @@ function parseOptions(options) {
 
 
 function loadData(options, callback) {
+  // Static site has no server to ask for data. The only page can be just
+  // reloaded, because user's session is kept in local storage.
+  if (N.runtime.static_builder) {
+    if (normalizeURL(location.href) === options.href + options.anchor) window.location.reload();
+    else window.location = options.href + options.anchor;
+    return;
+  }
+
   let id = ++requestID;
 
   // History is enabled - try RPC navigation.

@@ -23,7 +23,7 @@
 @import "bootstrap/scss/dropdown";
 @import "bootstrap/scss/button-group";
 @import "bootstrap/scss/nav";
-@import "bootstrap/scss/navbar";
+//@import "bootstrap/scss/navbar";
 //@import "bootstrap/scss/card";
 //@import "bootstrap/scss/accordion";
 //@import "bootstrap/scss/breadcrumb";
@@ -51,19 +51,44 @@
 // Backports from bootstrap 3 to make design look the same,
 // and other design tweaks
 // -------------------------------------------------------
-legend {
-  border-bottom: 1px solid $gray-200;
-  margin-bottom: 1.25rem;
+.col-form-label {
+  color: $text-muted;
 }
 
-.col-form-label {
-  font-weight: 700;
-  text-align: right;
+@include media-breakpoint-up(sm) {
+  .col-form-label {
+    text-align: right;
+  }
 }
 
 .btn-outline-secondary {
-  color: $gray-800;
-  border-color: $input-border-color;
+  --bs-btn-color: #{$body-color};
+  --bs-btn-bg: #{$glass-bg};
+  --bs-btn-border-color: #{$border-color};
+  --bs-btn-hover-bg: #{$glass-bg-strong};
+  --bs-btn-hover-border-color: rgba(255, 255, 255, .28);
+  --bs-btn-active-bg: #{$glass-bg-strong};
+  --bs-btn-active-border-color: rgba(255, 255, 255, .28);
+}
+
+.btn-primary {
+  --bs-btn-color: #08070f;
+  --bs-btn-hover-color: #08070f;
+  --bs-btn-active-color: #08070f;
+  --bs-btn-disabled-color: #{$body-color};
+  --bs-btn-bg: #9385ff;
+  --bs-btn-hover-bg: #a79bff;
+  --bs-btn-active-bg: #a79bff;
+  --bs-btn-disabled-bg: rgba(124, 107, 255, .35);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-border-color: transparent;
+  --bs-btn-disabled-opacity: .7;
+}
+
+.btn-close {
+  filter: invert(1);
 }
 
 // custom class to use dropdown without caret,
@@ -73,6 +98,7 @@ legend {
 }
 
 .container-fluid {
-  padding-right: 2rem;
-  padding-left: 2rem;
+  max-width: 1168px;
+  padding-right: 24px;
+  padding-left: 24px;
 }

@@ -9,6 +9,7 @@ parserOptions:
 
 ignorePatterns:
   - 'assets/**'
+  - 'dist/**'
   - '**/node_modules'
   - '**/_vendor/**'
   - '**/modernizr.custom.js'

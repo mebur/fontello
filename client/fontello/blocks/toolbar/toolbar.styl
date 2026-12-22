@@ -2,61 +2,72 @@
 
 
 .toolbar-container
-  position relative
-  background-color #fcfcfc
-  padding-top 10px
-  padding-bottom 10px
-  margin-bottom 10px
-  border-bottom 1px solid #eee;
+  padding 12px 0 10px
 
-.btn-toolbar
-  margin 0
-
-.toolbar__size-slider
-  width 150px !important
-  display inline-block
-  float left
-  // return common view
-  box-shadow none !important
-  border-color transparent !important
-  background-color transparent
-
-.toolbar__size-slider
-  // Chrome ignode left/righ paddings.
-  // So, reset defaults to use margins from next element
-  padding-right 0px
-  padding-left 0px
-  min-height 34px
-
-.toolbar__size-indicator
-  display inline-block
-  float  left
-  line-height 34px
-  margin 0 1em 0 0.5em
-  color #666
-  font-size 11px
-
-//
-// Search tweak
-//
+#toolbar
+  gap 10px
+  align-items center
 
 .toolbar__search
-  border-radius 20px
+  flex 1 1 200px
+  max-width 340px
 
 .search-permalink
   padding-left 4px
   padding-right 4px
 
-//
-// Settings menu
-//
+.toolbar__controls
+  display flex
+  flex-wrap wrap
+  align-items center
+  gap 10px
+  margin-left auto
+
+.toolbar__size
+  display flex
+  align-items center
+  gap 10px
+
+.toolbar__size-slider
+  width 120px
+
+.toolbar__size-indicator
+  width 34px
+  color inkDim
+  font-family monoFontFamily
+  font-size 12px
+
+.toolbar__name
+  width 150px
+
 .toolbar__settings-menu
-  min-width 200px
-  .checkbox
-    margin-top 5px
-    input
-      margin-right 5px
-      vertical-align text-bottom
+  min-width 240px
   label
-    margin-bottom 2px
-    font-weight normal
+    margin-bottom 4px
+
+
+// search + settings in the first line, name + download in the second one
+@media (max-width: 760px)
+  .toolbar__size
+  .toolbar__permalink
+    display none
+  .toolbar__controls
+    display contents
+  .toolbar__search
+    flex 1 1 calc(100% - 80px)
+    max-width none
+  .toolbar__name
+    flex 1 1 90px
+    width auto
+    min-width 0
+  #toolbar .btn
+    white-space nowrap
+  .toolbar__controls > .btn-group:not(.dropdown)
+    flex 1 1 auto
+    .btn
+      padding-left 11px
+      padding-right 11px
+      &.dropdown-toggle
+        flex-grow 0
+    .icon-download
+      display none

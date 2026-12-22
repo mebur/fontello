@@ -101,6 +101,9 @@ N.wire.once('navigate.done', function () {
     // Render dialog window.
     $dialog = $(N.runtime.render(module.apiPath)).appendTo('body');
 
+    // Hinting needs `ttfautohint` utility on server
+    if (N.runtime.static_builder) $dialog.find('.settings__hinting').remove();
+
     settings.units(N.app.fontUnitsPerEm());
     settings.ascent(N.app.fontAscent());
     settings.hinting(N.app.hinting());

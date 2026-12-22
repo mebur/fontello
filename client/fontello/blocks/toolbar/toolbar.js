@@ -4,7 +4,6 @@
 var Bloodhound = require('corejs-typeahead/dist/bloodhound.js');
 var _  = require('lodash');
 var ko = require('knockout');
-var deflate = require('pako/lib/deflate');
 
 
 var GLYPH_SIZE_MIN = 12;
@@ -138,24 +137,8 @@ N.wire.once('navigate.done', function (data) {
 
     toolbar.building(true);
 
-    let rpc_params = {
-      config: new Blob(
-        [ deflate.gzip(JSON.stringify(config)) ],
-        { type: 'application/octet-stream' }
-      )
-    };
-
-    return N.io.rpc('fontello.font.generate', rpc_params).then(res => {
+    return N.wire.emit('app.build_font', config).then(() => {
       toolbar.building(false);
-
-      // inject download url via iframe to start download
-      var id = res.id;  // generated file id
-      var url = N.router.linkTo('fontello.font.download', { id });
-      $('iframe#' + id).remove();
-      $('<iframe></iframe>')
-        .attr({ id, src: url })
-        .css('display', 'none')
-        .appendTo(window.document.body);
     }, err => {
       toolbar.building(false);
       throw err;
@@ -236,10 +219,13 @@ N.wire.once('navigate.done', function (data) {
     }
   };
 
-  var txt;
+  // Router leaves everything after `#` in `$anchor`
+  //
+  var txt = /^search=(.+)$/.exec(data.params?.$anchor || '')?.[1];
 
-  if (data.params && data.params.search) {
-    txt = data.params.search;
+  if (txt) {
+    try { txt = decodeURIComponent(txt); } catch (__) {}
+
     $view.find('#search')
       .val(txt)
       .setCursorPosition(txt.length);

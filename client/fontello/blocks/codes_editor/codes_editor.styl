@@ -1,82 +1,75 @@
 @import "../../_variables"
 
 
+#result-font
+  display flex
+  flex-wrap wrap
+  gap 10px
+
+
 .result-glyph
-  float left
-  width 64px
-  margin 0 10px 10px 0
-  color #fff
+  position relative
+  width 88px
+  border 1px solid glassBorder
+  border-radius radiusControl
+  background glassBg
+  text-align center
+  transition border-color .2s ease
 
-  background-color grayDark
-  border-left 1px solid grayDark
-  border-right 1px solid grayDark
-  border-radius 6px
-
-  box-shadow: 0 0 1px grayLight
+  &:hover
+    border-color glassBorderHover
 
   .top
-    position relative
-    font-size 14px
+  .bottom
+    padding 8px 6px
+    font-family monoFontFamily
+    font-size 12px
+
     input
-      width 25px
+      border 1px solid glassBorder
+      border-radius 8px
+      color ink
+      background transparent
       text-align center
+
+      &:hover
+        background glassBgStrong
+      &:focus
+        outline none
+        border-color violetGlow
+
+  .char-editable
+    width 32px
+
+  .code-editable
+    width 48px
+
+  .code-prefix
+    color inkFaint
+    font-size 11px
 
   .remove
     position absolute
-    top 4px
-    right -2px
-    color grayLighter
-    transition all .3s ease-in-out
+    top 9px
+    right 4px
+    color inkFaint
     opacity 0
+    transition opacity .2s ease
+    &:hover
+      color ink
+      text-decoration none
+    &:focus
+      opacity 1
   &:hover .remove
     opacity 1
 
   .center
-    height 64px
-    line-height 64px
-    text-align center
-    background-color white
-    color #444
-    font-size 24px
-
-  .bottom
-    font-size 10px
-    input
-      width 45px
+    height 56px
+    line-height 56px
+    font-size 26px
 
 
-  .top, .bottom
-    text-align center
-    line-height 16px
-
-    input
-      transition all .3s ease-in-out
-      border 1px solid grayLight
-      border-radius 3px
-      background-color grayDark
-      color grayLighter
-      box-shadow 0 0 1px gray
-
-  //&.mapping-matched
-  //  border-color #444
-  //  background-color #444
-
-  .code-prefix, .code-editable, .char-editable
-    display inline-block
-    margin 3px 0
-  .char-editable
-    padding 0 3px
-
-
-  &:hover
-    .top, .bottom
-      input
-        background-color gray
-        color white
-        cursor pointer
-
-  .top, .bottom
-    input:focus
-      background-color grayLighter
-      color grayDark
-      cursor auto
+// no hover on touch screens
+@media (hover: none)
+  .result-glyph .remove
+    opacity 1

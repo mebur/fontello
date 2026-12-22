@@ -13,7 +13,8 @@
 'use strict';
 
 
-const fontConfig = require('./_lib/config');
+const fontConfig = require('../../../lib/font_builder/config');
+const fontData   = require('../../../lib/embedded_fonts/server_config');
 const fontWorker = require('./_lib/worker');
 const crypto     = require('crypto');
 const path       = require('path');
@@ -41,7 +42,7 @@ module.exports = function (N, apiPath) {
 
 
   N.wire.on(apiPath, async function build_font(data) {
-    let builderConfig = fontConfig(data.config);
+    let builderConfig = fontConfig(data.config, fontData);
 
     if (!builderConfig || builderConfig.glyphs.length <= 0) {
       throw 'Invalid config.';

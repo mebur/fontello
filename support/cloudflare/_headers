@@ -1,0 +1,7 @@
+# Don't add long `Cache-Control` here. Rules are applied to 404 responses too,
+# and those can happen for a moment after deploy, while new files are spreading
+# over the network. Browsers would remember such 404 for the whole period.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin

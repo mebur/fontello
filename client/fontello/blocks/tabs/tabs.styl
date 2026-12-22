@@ -1,36 +1,40 @@
 @import "../../_variables"
 
-.tabs-container
-  position relative
 
-//=== Fix tab styles
-.nav-tabs
-  margin-bottom 0
-  border-bottom: 1px solid #aaa
+#tabs
+  gap 6px
+  padding-bottom 12px
 
-.nav-tabs .nav-link
-  cursor pointer
+  .nav-link
+    padding 6px 16px
+    border 1px solid transparent
+    border-radius radiusPill
+    color inkDim
+    font-weight 600
+    cursor pointer
+    transition color .2s ease, background-color .2s ease
 
-.nav-tabs .disabled
-.nav-tabs .disabled:hover
-  opacity 0.3
-  cursor default
+    &:hover
+      color ink
 
-.nav-tabs > .nav-item > .nav-link
-  outline: none
-  //transition background-color .5s ease-in-out
+    &.active
+      color ink
+      border-color glassBorder
+      background glassBgStrong
 
-.nav-tabs > .nav-item > .nav-link.active,
-.nav-tabs > .nav-item > .nav-link.active:hover
-  font-weight: bold;
-  border-color #aaa #aaa transparent !important
-  box-shadow -2px -2px 2px -2px #ccc, 2px -2px 2px -2px #ccc
+    &.disabled
+      opacity .45
+      cursor default
 
-//====== users counter ============
-.stats
-  text-align center
-  font-size 10px
-  color #888
-  position absolute
-  right 0
-  bottom 0
+
+@media (max-width: 640px)
+  #tabs
+    flex-wrap nowrap
+    gap 2px
+    overflow-x auto
+    scrollbar-width none
+    .nav-link
+      padding 6px 7px
+      font-size 12px
+      letter-spacing -.02em
+      white-space nowrap

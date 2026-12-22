@@ -3,6 +3,9 @@ html.no-js(lang='en', itemscope, itemtype='http://schema.org/WebPage')
   head
     //- http://validator.w3.org  recommendation
     meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    meta(name='color-scheme', content='dark')
+    meta(name='theme-color', content='#07070f')
 
     title= self.t('title')
     meta(name="description", content=self.t('description'))
@@ -11,6 +14,11 @@ html.no-js(lang='en', itemscope, itemtype='http://schema.org/WebPage')
     meta(itemprop="name", content=self.t('title'))
     meta(itemprop="description", content=self.t('desc_long'))
     meta(itemprop="image", content="/snippet.png")
+
+    //- the same fonts as on ranudd.com
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap')
 
     //- styles
     if self.head.stylesheets[self.apiPath.split('.').shift()]
@@ -35,66 +43,36 @@ html.no-js(lang='en', itemscope, itemtype='http://schema.org/WebPage')
       != self.inject_headers.join('\n')
 
   body
+    header.site-nav
+      .container-fluid.site-nav__inner
+        a.site-nav__brand(href='/')
+          span.site-nav__dot
+          | fontello
+        nav.site-nav__links
+          a(href='https://github.com/fontello/fontello/wiki/Help', target='_blank', rel='noopener')= self.t('menu_help')
+          a(href='https://github.com/mebur/fontello', target='_blank', rel='noopener')= self.t('menu_github')
+          a(href='https://ranudd.com/', target='_blank', rel='noopener') ranudd.com
+
+    .container-fluid
+      .intro
+        h1= self.t('heading')
+        p= self.runtime.static_builder ? self.t('intro_static') : self.t('intro')
+
+    //- toolbar/tabs
     .layout__fixed
-      .layout__navbar.navbar.navbar-dark.bg-dark.navbar-static-top.navbar-expand-md
-        .container-fluid
-          a.navbar-brand(href="/")= self.t('title')
-
-          button.navbar-toggler(
-            data-bs-toggle='collapse',
-            data-bs-target='.navbar-collapse',
-            type='button'
-          )
-            span.navbar-toggler-icon
-
-          //- top menu
-          .navbar-collapse.collapse
-            ul.navbar-nav
-              li.nav-item.dropdown
-                a.nav-link.dropdown-toggle(data-bs-toggle='dropdown', href='#')
-                  = self.t('menu_feedback')
-                ul.dropdown-menu._popover(
-                  data-bs-content=self.t('menu_bugreports_help'),
-                  data-bs-placement='right',
-                  data-bs-trigger='hover',
-                  data-bs-container='.layout__fixed'
-                )
-                  li: a.dropdown-item(href="https://gitter.im/fontello/fontello", target="_blank")= self.t('menu_discuss')
-                  li: a.dropdown-item(href="https://github.com/fontello/fontello/wiki/How-to-help", target="_blank")= self.t('menu_how_to_help')
-                  li: a.dropdown-item(href="https://github.com/fontello/fontello/issues", target="_blank")= self.t('menu_bugreports')
-
-              li.nav-item
-                a.nav-link(href="https://github.com/fontello/fontello#developers-api", target="_blank") API
-
-              li.nav-item
-                a.nav-link(href="https://github.com/fontello/fontello", target="_blank") GitHub
-
-            ul.navbar-nav.hidden-sm
-              li.nav-item
-                a.nav-link.twitter-follow-button(href="https://twitter.com/puzrin", data-show-count="false", data-show-screen-name="false")= self.t('twitter_follow')
-
-              li.nav-item
-                a.nav-link.twitter-share-button(href="https://twitter.com/share", data-url="https://fontello.com", data-text=self.t('twitter_text'))= self.t('twitter_share')
-
-              li.nav-item.gplus
-                .g-plusone(data-size="medium")
-
-            ul.navbar-nav.ms-auto
-              li.nav-item
-                a.nav-link(
-                  href='https://github.com/fontello/fontello?sponsor=1'
-                  target='_blank'
-                )= self.t('menu_donate')
-
-          .notifications
-
-      //- top toolbar/tabs
       .toolbar-container
         != self.partial('@fontello.blocks.toolbar')
       .tabs-container.container-fluid
         != self.partial('@fontello.blocks.tabs')
 
+    .notifications
+
     != self.content
+
+    footer.site-footer
+      .container-fluid
+        p!= self.t('footer_origin')
+        p= self.t('footer_fonts')
 
     .nojs
       .alert.alert-danger= self.t('nojs')

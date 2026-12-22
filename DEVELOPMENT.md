@@ -45,6 +45,12 @@ Start server:
 
 Then you can point your browser to the page http://localhost:3000
 
+## Static version
+
+`npm run build:static` creates a version that needs no server. See
+[Cloudflare info](support/cloudflare/README.md).
+
+
 ## Rebuild embedded fonts
 
 After you update font sources in `./support` folder, run
