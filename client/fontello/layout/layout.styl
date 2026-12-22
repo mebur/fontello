@@ -167,9 +167,25 @@ p.note
   color inkDim
 
 
+// Safari on iOS zooms page on focus, if input font is less than 16px,
+// and then page does not fit into screen
+@media (pointer: coarse), (max-width: 760px)
+  input[type="text"]
+    font-size 16px !important
+
+// landscape phones, don't take half of the screen
+@media (max-height: 480px)
+  .layout__fixed
+    position static
+
+@media (max-width: 380px)
+  .container-fluid
+    padding-left 16px
+    padding-right 16px
+
 @media (max-width: 640px)
   .site-nav__links
-    gap 16px
+    gap 14px
     font-size 14px
   .intro
     padding 36px 0 28px

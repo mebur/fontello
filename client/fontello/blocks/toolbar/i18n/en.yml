@@ -2,6 +2,8 @@ en-US:
   search_placeholder: Search icons
   glyph_size: Icon size
   menu: Settings and import
+  download: Download
+  download_type: webfont
   download_webfont: Download webfont
   download_config: Get config only
   save: Save session

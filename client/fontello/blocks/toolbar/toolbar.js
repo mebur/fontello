@@ -185,8 +185,10 @@ N.wire.once('navigate.done', function (data) {
       // `ttAdapter` wraps the suggestion engine in an adapter that
       // is compatible with the typeahead jQuery plugin
       source: keywords.ttAdapter()
-    })
-    .focus();
+    });
+
+  // On touch screens focus opens keyboard, that's annoying on page load
+  if (window.matchMedia('(hover: hover)').matches) $('#search').focus();
 
   //
   // Initialize "get config" button

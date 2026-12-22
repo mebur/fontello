@@ -238,7 +238,28 @@ a.selector__font-name
   cursor crosshair
 
 
+// no hover on touch screens
+@media (hover: none)
+  .selector__glyph-delete
+    display block
+
+
 @media (max-width: 640px)
   #selector-fonts > li
     padding 18px 14px
     border-radius radiusControl
+
+  // name + counter in the first line, details below
+  a.selector__font-name
+    flex 1 0 calc(100% - 90px)
+  .selector__font-cnt
+    order 1
+  small.selector__font-details
+    order 2
+
+  // fill the whole width
+  .selector__glyphs-list
+    display grid
+    grid-template-columns repeat(auto-fill, minmax(48px, 1fr))
+  .selector__glyph
+    width auto

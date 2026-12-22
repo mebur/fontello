@@ -27,14 +27,18 @@
       cursor default
 
 
+.tabs__short
+  display none
+
 @media (max-width: 640px)
+  .tabs__long
+    display none
+  .tabs__short
+    display inline
   #tabs
     flex-wrap nowrap
-    gap 2px
-    overflow-x auto
-    scrollbar-width none
+    .nav-item
+      flex 1 1 0
     .nav-link
-      padding 6px 7px
-      font-size 12px
-      letter-spacing -.02em
-      white-space nowrap
+      padding 6px 4px
+      text-align center

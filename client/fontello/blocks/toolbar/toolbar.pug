@@ -136,7 +136,8 @@
           i.icon-download(data-bind='visible: !building()')
           i.icon-load.animate-spin(style='display:none', data-bind='visible: building()')
           |  
-          = self.t('download_webfont')
+          = self.t('download')
+          span.toolbar__long-label= ' ' + self.t('download_type')
           |  (
           span#selected-glyphs-count(data-bind='text: selectedCount()') 0
           | )

@@ -1,9 +1,15 @@
 ul#tabs.nav
   li.nav-item
-    a.nav-link(data-bs-toggle='tab', data-bs-target='#selector')= self.t('selector')
+    a.nav-link(data-bs-toggle='tab', data-bs-target='#selector')
+      span.tabs__long= self.t('selector')
+      span.tabs__short= self.t('selector_short')
   li.nav-item
     a.nav-link(data-bind="css: { disabled: !selectedCount() }, attr: { 'data-bs-toggle': selectedCount() ? 'tab' : '' }",
-               data-bs-target='#names-editor')= self.t('names_editor')
+               data-bs-target='#names-editor')
+      span.tabs__long= self.t('names_editor')
+      span.tabs__short= self.t('names_editor_short')
   li.nav-item
     a.nav-link(data-bind="css: { disabled: !selectedCount() }, attr: { 'data-bs-toggle': selectedCount() ? 'tab' : '' }",
-               data-bs-target='#codes-editor')= self.t('codes_editor')
+               data-bs-target='#codes-editor')
+      span.tabs__long= self.t('codes_editor')
+      span.tabs__short= self.t('codes_editor_short')
