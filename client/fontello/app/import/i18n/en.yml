@@ -14,17 +14,17 @@ en-US:
     Please, convert to SVG format first. You can do it with
     <a href="http://fontforge.org" target="_blank">FontForge</a>,
     for example. See 
-    <a href="https://github.com/fontello/fontello/wiki/How-to-use-custom-images" target="_blank">help</a> 
+    <a href="/help.html#custom-icons" target="_blank">help</a> 
     for details.
 
   err_invalid_format: Invalid file format.
 
   err_skipped_tags: >
     If image looks not as expected please convert to compound path manually.
-    See <a href="https://github.com/fontello/fontello/wiki/How-to-use-custom-images#importing-svg-images" target="_blank">wiki</a>.
+    See <a href="/help.html#svg-images" target="_blank">help</a>.
     <br><br>
     Skipped tags and attributes: #{skipped}
 
   err_merge_path: >
     If image looks not as expected please convert to compound path manually.
-    See <a href="https://github.com/fontello/fontello/wiki/How-to-use-custom-images#importing-svg-images" target="_blank">wiki</a>.
+    See <a href="/help.html#svg-images" target="_blank">help</a>.

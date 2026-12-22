@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07070f">
+<title>Help - Fontello</title>
+<meta name="description" content="How to pick icons, import your own SVGs, use the font on a website and continue a saved project.">
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<!-- Plain static page, to work without the app. Colors are the same as in client/fontello/_variables.styl -->
+<style>
+:root {
+  --bg0: #07070f; --violet: #7c6bff; --violet-glow: #a78bfa; --green: #10b981; --green-glow: #34d9c4;
+  --ink: #f5f4ff; --ink-dim: #b9b6d6; --glass: rgba(255,255,255,.05); --border: rgba(255,255,255,.12);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; background: var(--bg0); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink-dim); font: 16px/1.65 Inter, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(1100px 620px at 12% 0, rgba(124,107,255,.28), transparent 60%) no-repeat,
+    radial-gradient(900px 560px at 88% 220px, rgba(16,185,129,.22), transparent 55%) no-repeat, var(--bg0);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--violet-glow); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--violet-glow); outline-offset: 2px; }
+.nav { border-bottom: 1px solid var(--border); background: rgba(9,8,20,.6); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.nav a { color: var(--ink-dim); text-decoration: none; font-size: 15px; }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); }
+.nav .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 17px var(--mono); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--violet), var(--green)); box-shadow: 0 0 16px rgba(124,107,255,.7); }
+.links { display: flex; gap: 28px; }
+.intro { padding: 56px 0 36px; }
+h1, h2, h3 { color: var(--ink); line-height: 1.2; letter-spacing: -.01em; }
+h1 {
+  display: inline-block; margin: 0 0 12px; font-size: 44px; font-weight: 800; color: transparent;
+  background: linear-gradient(120deg, #fff 20%, var(--violet-glow) 60%, var(--green-glow) 100%); -webkit-background-clip: text; background-clip: text;
+}
+.intro p { margin: 0; max-width: 640px; font-size: 17px; }
+.cols { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; padding-bottom: 64px; }
+.toc { position: sticky; top: 24px; font-size: 15px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: block; padding: 5px 0; color: var(--ink-dim); text-decoration: none; }
+.toc a:hover { color: var(--ink); }
+section { padding: 28px 32px 14px; margin-bottom: 20px; background: var(--glass); border: 1px solid var(--border); border-radius: 28px; scroll-margin-top: 20px; }
+h2 { margin: 0 0 14px; font-size: 24px; }
+h3 { margin: 26px 0 8px; font-size: 17px; scroll-margin-top: 20px; }
+p, ul, ol, pre, .table { margin: 0 0 14px; }
+section ul, section ol { padding-left: 22px; }
+li { margin-bottom: 6px; }
+strong { color: var(--ink); font-weight: 600; }
+code { font-family: var(--mono); font-size: .87em; color: var(--ink); background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+pre { padding: 14px 16px; background: #0a0b14; border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; line-height: 1.55; font-size: 15px; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.note { padding: 12px 16px; border-left: 3px solid var(--green-glow); background: rgba(52,217,196,.08); border-radius: 0 14px 14px 0; }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+td, th { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { color: var(--ink); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+footer { padding: 28px 0 40px; border-top: 1px solid var(--border); font-size: 13px; }
+footer a { color: var(--ink); }
+@media (max-width: 860px) {
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; }
+  .toc ol { columns: 2; column-gap: 20px; }
+}
+@media (max-width: 640px) {
+  .links { gap: 14px; } .nav a { font-size: 14px; }
+  .intro { padding: 36px 0 24px; } h1 { font-size: 31px; }
+  section { padding: 22px 18px 8px; border-radius: 20px; }
+  tr:first-child { display: none; }
+  td { display: block; padding: 0 0 10px; }
+  td:first-child { padding: 10px 0 4px; border-bottom: 0; color: var(--ink); }
+}
+@media (max-width: 380px) { .wrap { padding: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span>fontello</a>
+  <nav class="links">
+    <a href="/help.html" aria-current="page">Help</a>
+    <a href="https://github.com/mebur/fontello">GitHub</a>
+    <a href="https://ranudd.com/">ranudd.com</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<div class="intro">
+  <h1>Help</h1>
+  <p>Pick icons from several open source sets, add your own, and get one small webfont with its CSS.</p>
+</div>
+
+<div class="cols">
+<nav class="toc" aria-label="Contents"><ol>
+  <li><a href="#start">Quick start</a></li>
+  <li><a href="#website">Use it on a website</a></li>
+  <li><a href="#projects">Save and continue</a></li>
+  <li><a href="#custom-icons">Your own icons</a></li>
+  <li><a href="#names-codes">Names and codes</a></li>
+  <li><a href="#design-apps">Design apps</a></li>
+  <li><a href="#server">Server setup</a></li>
+  <li><a href="#problems">Icons don't show</a></li>
+  <li><a href="#licenses">Licenses</a></li>
+  <li><a href="#differences">Differences from fontello.com</a></li>
+  <li><a href="#contact">Contact</a></li>
+</ol></nav>
+
+<div>
+<section id="start">
+  <h2>Quick start</h2>
+  <ol>
+    <li>Click the icons you want. Search finds icons by keyword, and the slider changes the preview size. With a mouse, you can also drag across several icons to select them together.</li>
+    <li>Enter a font name if you want one. It is also used for file names, so stick to lowercase letters, digits, <code>-</code> and <code>_</code>.</li>
+    <li>Press <strong>Download</strong>. You get a zip archive with the font, CSS and a demo page.</li>
+  </ol>
+  <p>The font is built in your browser. Your icons and settings are not uploaded anywhere.</p>
+</section>
+
+<section id="website">
+  <h2>Use it on a website</h2>
+  <ol>
+    <li>Unzip the archive and copy the whole folder into your project unchanged. To update the font later, just replace the folder.</li>
+    <li>Include the main CSS file, named after your font (<code>fontello.css</code> if you didn't enter a name).</li>
+    <li>Add an element with the icon's class.</li>
+  </ol>
+<pre><code>&lt;link rel="stylesheet" href="/fontello/css/fontello.css"&gt;
+
+&lt;i class="icon-search"&gt;&lt;/i&gt;</code></pre>
+  <p>Open <code>demo.html</code> from the archive to see every icon with its class name. Icons are text, so <code>color</code> and <code>font-size</code> work on them. Each icon has a single color.</p>
+  <h3>What's in the archive</h3>
+  <div class="table"><table>
+    <tr><th>File</th><th>What it's for</th></tr>
+    <tr><td><code>font/</code></td><td>The font as WOFF2, WOFF, TTF, EOT and SVG</td></tr>
+    <tr><td><code>css/NAME.css</code></td><td>The font and icon classes. Usually all you need</td></tr>
+    <tr><td><code>css/NAME-embedded.css</code></td><td>The same, with the font inside the CSS file</td></tr>
+    <tr><td><code>css/NAME-codes.css</code></td><td>Icon codes only, if you write your own <code>@font-face</code> rule</td></tr>
+    <tr><td><code>css/animation.css</code></td><td>A rotation animation for spinners</td></tr>
+    <tr><td><code>css/NAME-ie7*.css</code></td><td>For Internet Explorer 7. You can ignore these</td></tr>
+    <tr><td><code>config.json</code></td><td>Your project. Keep it to change the font later</td></tr>
+    <tr><td><code>LICENSE.txt</code></td><td>Authors and licenses of the icon sets you used</td></tr>
+  </table></div>
+</section>
+
+<section id="projects">
+  <h2>Save and continue a project</h2>
+  <p>Your work is saved in this browser automatically and is there when you come back. It doesn't follow you to other browsers or devices, and it's gone if you clear the site's data.</p>
+  <p>For a copy that lasts, keep the <code>config.json</code> from the archive, preferably in version control next to the font. The arrow beside the Download button has <strong>Get config only</strong> if you don't need the font.</p>
+  <p>To continue, drag <code>config.json</code> or the whole zip archive onto the page, or choose <strong>Import</strong> from the wrench menu.</p>
+  <p class="note"><strong>Importing a project replaces the current one</strong>, including your selection and custom icons. Download the current config first if you want to keep it.</p>
+</section>
+
+<section id="custom-icons">
+  <h2>Your own icons</h2>
+  <p>Drag SVG images or an SVG font onto the page, or use <strong>Import</strong> in the wrench menu. They appear under <strong>Custom Icons</strong>. Use the pencil on an icon to set its name, code and search keywords, or to delete it.</p>
+
+  <h3 id="svg-images">Preparing SVG images</h3>
+  <p>A font glyph is one filled outline, much simpler than what SVG allows. Only <code>path</code> elements are imported. If something is skipped, a message lists what. For good results:</p>
+  <ul>
+    <li>Convert strokes, text and shapes such as circles and rectangles to paths.</li>
+    <li>Combine everything into a single compound path.</li>
+    <li>Don't rely on colors, gradients, masks or the <code>evenodd</code> fill rule. Holes depend on the direction of the contours, which most editors set correctly when they combine paths.</li>
+    <li>The image is scaled by its height, so give related icons the same canvas height. A tall canvas, such as 1000 px, keeps small details precise.</li>
+  </ul>
+  <div class="table"><table>
+    <tr><th>Editor</th><th>Steps</th></tr>
+    <tr><td>Figma</td><td>Outline any strokes, flatten the selection, then export as SVG</td></tr>
+    <tr><td>Illustrator</td><td>Object &rarr; Path &rarr; Outline Stroke, then Object &rarr; Compound Path &rarr; Make, then save as SVG</td></tr>
+    <tr><td>Inkscape</td><td>Path &rarr; Object to Path and Stroke to Path, then Path &rarr; Union, resize the page to fit, and save as Plain SVG</td></tr>
+  </table></div>
+
+  <h3>Importing a font</h3>
+  <p>TTF, OTF and WOFF files can't be imported directly. Convert them to an SVG font first, for example with <a href="https://fontforge.org/">FontForge</a> (File &rarr; Generate Fonts). Check that the font's license allows it.</p>
+  <p>To keep the original character codes, open <strong>Advanced font settings</strong> in the wrench menu and set the encoding to <strong>Unicode</strong> before you import.</p>
+</section>
+
+<section id="names-codes">
+  <h2>Names and codes</h2>
+  <p>The <strong>Customize Names</strong> tab (just <strong>Names</strong> on phones) sets the CSS class of each selected icon. The prefix, <code>icon-</code> by default, is in the wrench menu.</p>
+  <p>The <strong>Customize Codes</strong> tab sets the character each icon is stored under. You rarely need to change these. <strong>Advanced font settings</strong> controls how new codes are chosen:</p>
+  <ul>
+    <li><strong>Private Use Area</strong> is the default and the best choice for websites.</li>
+    <li><strong>Text characters</strong> puts icons on keyboard characters, which is handy in design apps.</li>
+    <li><strong>Unicode</strong> keeps each icon's original code where possible.</li>
+  </ul>
+</section>
+
+<section id="design-apps">
+  <h2>Use the font in design apps</h2>
+  <ol>
+    <li>In <strong>Advanced font settings</strong>, set the encoding to <strong>Text characters</strong>.</li>
+    <li>Select your icons. The box above each icon in the <strong>Customize Codes</strong> tab shows which key types it, and you can change it.</li>
+    <li>Download the font, install the <code>.ttf</code> file from the <code>font</code> folder, and pick the font in your app's text tool.</li>
+  </ol>
+</section>
+
+<section id="server">
+  <h2>Server setup</h2>
+  <p>Most servers and hosts already handle fonts correctly. If yours doesn't, check two things.</p>
+  <h3>File types</h3>
+<pre><code>font/woff2                       woff2
+font/woff                        woff
+font/ttf                         ttf
+application/vnd.ms-fontobject    eot
+image/svg+xml                    svg</code></pre>
+  <h3>Fonts on another domain</h3>
+  <p>If the font is on a different domain than the page, the font's server has to allow it with a CORS header. In nginx:</p>
+<pre><code>location ~* \.(eot|ttf|woff|woff2)$ {
+    add_header Access-Control-Allow-Origin *;
+}</code></pre>
+  <p>In Apache, with <code>mod_headers</code> enabled:</p>
+<pre><code>&lt;FilesMatch "\.(eot|ttf|woff|woff2)$"&gt;
+    Header set Access-Control-Allow-Origin "*"
+&lt;/FilesMatch&gt;</code></pre>
+  <p>If you can't change the server, use <code>NAME-embedded.css</code>, which has the font inside it.</p>
+</section>
+
+<section id="problems">
+  <h2>Icons don't show</h2>
+  <ul>
+    <li><strong>Does <code>demo.html</code> from the archive work?</strong> Then the font is fine, and something differs on your site.</li>
+    <li><strong>Is the font loading?</strong> Look for the font files in the Network tab of your browser's developer tools. A 404 usually means the <code>css</code> and <code>font</code> folders are no longer next to each other.</li>
+    <li><strong>Is there a CORS error in the console?</strong> See <a href="#server">Server setup</a>.</li>
+    <li><strong>Is another style overriding the font?</strong> Inspect the icon and check that its <code>font-family</code> is your font.</li>
+    <li><strong>Do you still see old icons after an update?</strong> Reload without the cache.</li>
+    <li><strong>Does a custom icon look wrong or empty?</strong> See <a href="#svg-images">Preparing SVG images</a>.</li>
+  </ul>
+</section>
+
+<section id="licenses">
+  <h2>Licenses</h2>
+  <p>Icons belong to their authors. Each set shows its license next to its name, and Fontello adds no conditions of its own.</p>
+  <p><code>LICENSE.txt</code> in the archive lists the authors and licenses of the sets you used. Follow those terms. A simple way to give credit is to put its contents on an About page, or to keep the file with your source code. You don't have to link to Fontello.</p>
+  <p>For custom icons, make sure you have the right to use them.</p>
+</section>
+
+<section id="differences">
+  <h2>Differences from fontello.com</h2>
+  <p>This site is a fork of <a href="https://github.com/fontello/fontello">Fontello</a> that builds fonts in the browser instead of on a server. The icon sets, archive layout and <code>config.json</code> format are the same, so you can move projects between the two. Two things are missing:</p>
+  <ul>
+    <li><strong>Hinting</strong>, which sharpens small icons on low-resolution screens. If a config has it turned on, the setting is kept but has no effect here.</li>
+    <li><strong>The API for command-line tools</strong>, such as <code>fontello-cli</code>. Use those with fontello.com.</li>
+  </ul>
+  <p>Both work if you <a href="https://github.com/mebur/fontello">run the server version yourself</a>.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>For questions or problems with this site, use the contact address on <a href="https://ranudd.com/#contact">ranudd.com</a>. A <code>config.json</code> or the SVG that caused the problem helps a lot. Please don't report problems with this site to the original Fontello project.</p>
+</section>
+</div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  Based on the open source project <a href="https://github.com/fontello/fontello">Fontello</a> by Vitaly Puzrin and contributors, MIT license.
+</div></footer>
+</body>
+</html>

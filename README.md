@@ -4,7 +4,14 @@ Fontello - icon font scissors
 [![CI](https://github.com/fontello/fontello/workflows/CI/badge.svg?branch=master)](https://github.com/fontello/fontello/actions)
 [![Gitter](https://badges.gitter.im/fontello/fontello.svg)](https://gitter.im/fontello/fontello)
 
-website: [fontello.com](https://fontello.com/), help: [wiki](https://github.com/fontello/fontello/wiki/Help)
+This is a fork of [fontello/fontello](https://github.com/fontello/fontello). It can build
+fonts entirely in browser, so the site can be hosted as static files.
+
+website: [fontello.ranudd.com](https://fontello.ranudd.com/),
+help: [fontello.ranudd.com/help](https://fontello.ranudd.com/help),
+hosting: [Cloudflare info](support/cloudflare/README.md)
+
+original project: [fontello.com](https://fontello.com/), [wiki](https://github.com/fontello/fontello/wiki/Help)
 
 [![](https://opencollective.com/puzrin/tiers/baker.svg?width=770)](https://opencollective.com/puzrin#category-CONTRIBUTE)
 
@@ -16,6 +23,9 @@ This tool lets you combine icon webfonts for your own project. With fontello you
 
 
 ## Developers API
+
+The API needs a server. It works on fontello.com and if you run `./server.js`, but not
+in the static version (fontello.ranudd.com).
 
 Fontello allows easy scripting, to implement different convenient features:
 
